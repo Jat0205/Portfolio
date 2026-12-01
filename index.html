@@ -514,6 +514,49 @@
           <p>Quantum Sensing, Quantum Optics, Quantum Measurements, Instrumentation, and Control Software and Hardware from the Dutt Lab. Highlights of optics and engineering coursework at Pitt.</p>
         </div>
 
+        <!-- HONORS THESIS (BPhil) -->
+        <article class="featured">
+          <div>
+            <span class="tag-featured">Honors thesis &middot; manuscript in preparation</span>
+            <h3>Space-Curve Gates on a Single NV Spin under Engineered Noise</h3>
+            <p class="role">Dutt Lab &middot; Robust Quantum Control, Engineered Noise, Waveform-Level Spin Modeling, RF Characterization &middot; 2026</p>
+            <p class="desc">
+              Robust gates cancel static errors but are longer than the simple pulses they replace, so they should win against slow noise and lose against fast noise.
+              I test where that crossover lies on a single shallow <sup>15</sup>N NV center at room temperature, with space-curve gates (Gerono, Bernoulli, BARQ and a
+              second-order gate) and the composite pulses CORPSE and BB1; to my knowledge, these are the first space-curve gates on an NV electron spin.
+              Ornstein&ndash;Uhlenbeck detuning noise written into the drive phase makes the strength and the speed of the noise experimental variables.
+            </p>
+            <p class="desc">
+              We observe the crossover: the Gerono gate beats a square pulse for slow noise and loses for fast noise, where a waveform-level NV&ndash;<sup>15</sup>N model
+              with no free parameters predicts it from independent calibrations. Where data and model disagree, I trace the cause to the hardware or the noise instead
+              of fitting it away, using RF captures of the delivered drive and CPMG and XY8 noise spectroscopy of the NV. Model predictions are committed by SHA-256
+              hash before the benchmarking and calibration runs, and the whole analysis regenerates from the raw data with one command.
+            </p>
+            <div class="tags">
+              <span>Space-curve gates</span><span>Robust quantum control</span><span>Engineered noise</span><span>Filter functions</span>
+              <span>NV&ndash;<sup>15</sup>N spin model</span><span>&chi;<sup>2</sup> with correlated errors</span><span>RF characterization</span><span>Python</span>
+            </div>
+          </div>
+          <div class="seq-wrap">
+            <figure class="shot shot-seq">
+              <svg class="seq" viewBox="0 0 360 160" role="img"
+                   aria-label="Left: the Gerono lemniscate, a figure-eight curve, with one lobe highlighted. Right: two drive envelopes drawn to the same time scale, a 24 nanosecond square pulse and a 218 nanosecond Gerono lobe whose height rises from zero to a peak and back to zero.">
+                <polyline class="seq-line" points="85.0,84.0 83.4,85.6 81.8,87.2 80.1,88.8 78.5,90.4 76.9,92.0 75.3,93.6 73.7,95.1 72.1,96.6 70.5,98.1 69.0,99.5 67.4,100.9 65.8,102.2 64.3,103.5 62.8,104.7 61.3,105.9 59.8,107.0 58.3,108.1 56.9,109.1 55.4,110.0 54.0,110.8 52.6,111.6 51.2,112.3 49.9,112.9 48.6,113.5 47.3,113.9 46.0,114.3 44.7,114.6 43.5,114.8 42.3,115.0 41.2,115.0 40.0,115.0 38.9,114.8 37.9,114.6 36.8,114.3 35.8,113.9 34.8,113.5 33.9,112.9 33.0,112.3 32.1,111.6 31.3,110.8 30.5,110.0 29.8,109.1 29.0,108.1 28.4,107.0 27.7,105.9 27.1,104.7 26.6,103.5 26.0,102.2 25.6,100.9 25.1,99.5 24.7,98.1 24.4,96.6 24.0,95.1 23.8,93.6 23.5,92.0 23.3,90.4 23.2,88.8 23.1,87.2 23.0,85.6 23.0,84.0 23.0,82.4 23.1,80.8 23.2,79.2 23.3,77.6 23.5,76.0 23.8,74.4 24.0,72.9 24.4,71.4 24.7,69.9 25.1,68.5 25.6,67.1 26.0,65.8 26.6,64.5 27.1,63.3 27.7,62.1 28.4,61.0 29.0,59.9 29.8,58.9 30.5,58.0 31.3,57.2 32.1,56.4 33.0,55.7 33.9,55.1 34.8,54.5 35.8,54.1 36.8,53.7 37.9,53.4 38.9,53.2 40.0,53.0 41.2,53.0 42.3,53.0 43.5,53.2 44.7,53.4 46.0,53.7 47.3,54.1 48.6,54.5 49.9,55.1 51.2,55.7 52.6,56.4 54.0,57.2 55.4,58.0 56.9,58.9 58.3,59.9 59.8,61.0 61.3,62.1 62.8,63.3 64.3,64.5 65.8,65.8 67.4,67.1 69.0,68.5 70.5,69.9 72.1,71.4 73.7,72.9 75.3,74.4 76.9,76.0 78.5,77.6 80.1,79.2 81.8,80.8 83.4,82.4 85.0,84.0"/>
+                <polyline class="seq-mw" points="85.0,84.0 86.6,85.6 88.2,87.2 89.9,88.8 91.5,90.4 93.1,92.0 94.7,93.6 96.3,95.1 97.9,96.6 99.5,98.1 101.0,99.5 102.6,100.9 104.2,102.2 105.7,103.5 107.2,104.7 108.7,105.9 110.2,107.0 111.7,108.1 113.1,109.1 114.6,110.0 116.0,110.8 117.4,111.6 118.8,112.3 120.1,112.9 121.4,113.5 122.7,113.9 124.0,114.3 125.3,114.6 126.5,114.8 127.7,115.0 128.8,115.0 130.0,115.0 131.1,114.8 132.1,114.6 133.2,114.3 134.2,113.9 135.2,113.5 136.1,112.9 137.0,112.3 137.9,111.6 138.7,110.8 139.5,110.0 140.2,109.1 141.0,108.1 141.6,107.0 142.3,105.9 142.9,104.7 143.4,103.5 144.0,102.2 144.4,100.9 144.9,99.5 145.3,98.1 145.6,96.6 146.0,95.1 146.2,93.6 146.5,92.0 146.7,90.4 146.8,88.8 146.9,87.2 147.0,85.6 147.0,84.0 147.0,82.4 146.9,80.8 146.8,79.2 146.7,77.6 146.5,76.0 146.2,74.4 146.0,72.9 145.6,71.4 145.3,69.9 144.9,68.5 144.4,67.1 144.0,65.8 143.4,64.5 142.9,63.3 142.3,62.1 141.6,61.0 141.0,59.9 140.2,58.9 139.5,58.0 138.7,57.2 137.9,56.4 137.0,55.7 136.1,55.1 135.2,54.5 134.2,54.1 133.2,53.7 132.1,53.4 131.1,53.2 130.0,53.0 128.8,53.0 127.7,53.0 126.5,53.2 125.3,53.4 124.0,53.7 122.7,54.1 121.4,54.5 120.1,55.1 118.8,55.7 117.4,56.4 116.0,57.2 114.6,58.0 113.1,58.9 111.7,59.9 110.2,61.0 108.7,62.1 107.2,63.3 105.7,64.5 104.2,65.8 102.6,67.1 101.0,68.5 99.5,69.9 97.9,71.4 96.3,72.9 94.7,74.4 93.1,76.0 91.5,77.6 89.9,79.2 88.2,80.8 86.6,82.4 85.0,84.0"/>
+                <text class="seq-cap" x="85" y="140" text-anchor="middle">one lobe = one gate</text>
+                <text class="seq-lane" x="186" y="58" text-anchor="end">square</text>
+                <polyline class="seq-line" points="190,62 196,62 196,32.8 210.9,32.8 210.9,62 346,62"/>
+                <text class="seq-lane" x="186" y="128" text-anchor="end">Gerono</text>
+                <polyline class="seq-line" points="190,132 196,132 331.2,132 346,132"/>
+                <polyline class="seq-mw" points="196.0,132.0 197.9,131.8 199.8,131.6 201.6,131.4 203.5,131.2 205.4,130.9 207.3,130.7 209.1,130.4 211.0,130.1 212.9,129.7 214.8,129.3 216.6,128.7 218.5,128.1 220.4,127.4 222.3,126.4 224.2,125.2 226.0,123.6 227.9,121.6 229.8,118.9 231.7,115.4 233.5,111.1 235.4,106.5 237.3,103.0 239.2,102.3 241.1,104.8 242.9,108.9 244.8,113.1 246.7,116.6 248.6,119.3 250.4,121.3 252.3,122.7 254.2,123.8 256.1,124.6 257.9,125.1 259.8,125.5 261.7,125.7 263.6,125.8 265.5,125.7 267.3,125.5 269.2,125.1 271.1,124.6 273.0,123.8 274.8,122.7 276.7,121.3 278.6,119.3 280.5,116.6 282.4,113.1 284.2,108.9 286.1,104.8 288.0,102.3 289.9,103.0 291.7,106.5 293.6,111.1 295.5,115.4 297.4,118.9 299.2,121.6 301.1,123.6 303.0,125.2 304.9,126.4 306.8,127.4 308.6,128.1 310.5,128.7 312.4,129.3 314.3,129.7 316.1,130.1 318.0,130.4 319.9,130.7 321.8,130.9 323.7,131.2 325.5,131.4 327.4,131.6 329.3,131.8 331.2,132.0"/>
+                <polyline class="seq-line" points="196,146 258.0,146"/>
+                <text class="seq-cap" x="227.0" y="158" text-anchor="middle">100 ns</text>
+              </svg>
+                <figcaption>Left: the Gerono lemniscate. One lobe is one gate: the drive&rsquo;s Rabi frequency follows the lobe&rsquo;s curvature, so its closed error curve cancels static detuning to first order. Right: drive envelopes to scale, a 24&nbsp;ns square pulse and one 218&nbsp;ns Gerono lobe.</figcaption>
+              </figure>
+          </div>
+        </article>
+
         <article class="proj">
           <div class="rail"><div class="domain">Single NV Quantum Sensing Experimental Setup</div><div class="year">2024 – present</div></div>
           <div>
