@@ -38,8 +38,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jannet Trabelsi — Engineering Physics · NV-Center Quantum Sensing</title>
-  <meta name="description" content="Jannet Trabelsi — engineering physics undergraduate at the University of Pittsburgh and research assistant in the Dutt Lab, developing instrumentation and control software for NV-center quantum sensing. Applying to physics PhD programs for Fall 2027.">
+  <meta name="description" content="Jannet Trabelsi — engineering physics undergraduate at the University of Pittsburgh and researcher in the Dutt Lab, working on robust quantum control, instrumentation and control software for NV-center quantum sensing. Applying to physics PhD programs for Fall 2027.">
   <meta name="author" content="Jannet Trabelsi">
+
+  <!-- Link previews (Open Graph). og:image works best as a full URL,
+       e.g. https://your-site/images/setup.jpg, once the site address is known. -->
+  <meta property="og:title" content="Jannet Trabelsi — Engineering Physics · NV-Center Quantum Sensing">
+  <meta property="og:description" content="Robust space-curve gates under engineered noise on a single NV spin; instrumentation and control software for NV-center quantum sensing.">
+  <meta property="og:image" content="images/setup.jpg">
+  <meta property="og:type" content="website">
 
   <!-- Little downward-dip favicon (echoes the ODMR measurement) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161a1d'/%3E%3Cpath d='M4 10 C10 10 11 22 16 22 C21 22 22 10 28 10' fill='none' stroke='%231d5fb2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -103,6 +110,7 @@
 
     h1,h2,h3{ font-family: var(--display); font-weight:600; letter-spacing:-0.015em; line-height:1.06; margin:0; }
     p{ margin:0; }
+    sub, sup{ line-height:0; }   /* keep super/subscripts from opening up the line spacing */
     a{ color: var(--ink); text-decoration:none; }
     ::selection{ background: var(--nv); color:#fff; }
 
@@ -346,6 +354,10 @@
       display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;
     }
     .manu .mark{ font-family: var(--mono); font-size:.8rem; color: var(--nv-deep); white-space:nowrap; }
+    /* label column beside the text on wide screens (even with long titles), stacked on narrow ones */
+    .manu .mark{ min-width: 13.5rem; }
+    .manu > div{ flex: 1 1 20rem; }
+    .manu > div > :first-child{ margin-top:0; }
     .manu h3{ font-family: var(--display); font-size: clamp(1.12rem,1.8vw,1.35rem); }
     .manu p{ margin-top:8px; color: var(--ink-2); max-width:62ch; }
     .honors{ list-style:none; margin:0; padding:0; }
@@ -511,13 +523,13 @@
       <div class="wrap sec">
         <div class="sec-head">
           <h2>Research &amp; projects</h2>
-          <p>Quantum Sensing, Quantum Optics, Quantum Measurements, Instrumentation, and Control Software and Hardware from the Dutt Lab. Highlights of optics and engineering coursework at Pitt.</p>
+          <p>Quantum sensing, quantum optics, instrumentation, and control software and hardware from the Dutt Lab. Highlights of optics and engineering coursework at Pitt.</p>
         </div>
 
         <!-- HONORS THESIS (BPhil) -->
         <article class="featured">
           <div>
-            <span class="tag-featured">Honors thesis &middot; manuscript in preparation</span>
+            <span class="tag-featured">Honors thesis &middot; first-author manuscript, January&nbsp;2027 &middot; APS talk, April&nbsp;2027</span>
             <h3>Space-Curve Gates on a Single NV Spin under Engineered Noise</h3>
             <p class="role">Dutt Lab &middot; Robust Quantum Control, Engineered Noise, Waveform-Level Spin Modeling, RF Characterization &middot; 2026</p>
             <p class="desc">
@@ -527,10 +539,14 @@
               Ornstein&ndash;Uhlenbeck detuning noise written into the drive phase makes the strength and the speed of the noise experimental variables.
             </p>
             <p class="desc">
-              We observe the crossover: the Gerono gate beats a square pulse for slow noise and loses for fast noise, where a waveform-level NV&ndash;<sup>15</sup>N model
-              with no free parameters predicts it from independent calibrations. Where data and model disagree, I trace the cause to the hardware or the noise instead
-              of fitting it away, using RF captures of the delivered drive and CPMG and XY8 noise spectroscopy of the NV. Model predictions are committed by SHA-256
-              hash before the benchmarking and calibration runs, and the whole analysis regenerates from the raw data with one command.
+              At 1&nbsp;MHz rms the 218&nbsp;ns Gerono gate loses to a 24&nbsp;ns square pulse when the noise varies on the gate&rsquo;s own timescale
+              (&tau;<sub>c</sub>&nbsp;=&nbsp;20&ndash;200&nbsp;ns) and beats it for both faster (5&nbsp;ns) and slower (&ge;&nbsp;2&nbsp;&micro;s) noise, while the 123&nbsp;ns Bernoulli gate
+              wins at every correlation time measured, as a waveform-level NV&ndash;<sup>15</sup>N model with no free parameters predicts from independent
+              calibrations. Randomized benchmarking gives errors per Clifford of 0.0059&nbsp;&plusmn;&nbsp;0.0014 (Bernoulli), 0.0110&nbsp;&plusmn;&nbsp;0.0021 (Gerono) and
+              0.0168&nbsp;&plusmn;&nbsp;0.0039 (square), the ranking the model predicts. Where data and model disagree, I trace the cause instead of fitting it away:
+              RF captures of the delivered drive, replicated A/B tests showing that pre-compensating the captured phase error improves BARQ trains,
+              CPMG and XY8 noise spectroscopy, and spin-lock and Rabi-decay measurements. Every model prediction is committed by SHA-256 hash before
+              its run, and the whole analysis regenerates from the raw data with one command.
             </p>
             <div class="tags">
               <span>Space-curve gates</span><span>Robust quantum control</span><span>Engineered noise</span><span>Filter functions</span>
@@ -558,7 +574,7 @@
         </article>
 
         <article class="proj">
-          <div class="rail"><div class="domain">Single NV Quantum Sensing Experimental Setup</div><div class="year">2024 – present</div></div>
+          <div class="rail"><div class="domain">Experimental setup</div><div class="year">2024 – present</div></div>
           <div>
             <h3>Single NV Quantum Sensing Experimental Setup</h3>
             <p class="desc">
@@ -790,6 +806,7 @@
               An alternative NV readout that beats ordinary fluorescence detection: it uses the excited-state intersystem-crossing dynamics to protect one spin state from an intense ionization pulse, leaving a spin-dependent charge distribution that a charge-selective pulse then reads out — for longer measurement times and lower readout noise. I aligned and tuned the dye ring-laser cavity, wrote the Python client for the spectrometer, wavemeter, and dye-laser wavelength-tuning server, and refurbished the dye and chiller circulators.
             </p>
             <div class="tags"><span>Dye ring laser</span><span>AOM</span><span>optical alignment</span><span>wavemeter</span><span>NV charge state</span></div>
+            <p><a class="read" href="documents/Spin-Charge-Conversion.pdf" target="_blank" rel="noopener">Report (PDF)</a></p>
             <figure class="shot">
               <video controls muted playsinline preload="metadata" poster="videos/dye-laser-poster.jpg"
                      aria-label="The dye ring laser I aligned by hand — tuning the dye emission across the visible, from the green pump through yellow, orange, and red.">
@@ -819,6 +836,7 @@
               A Python instrument-control suite built on FastAPI servers that lets any computer in the lab reach any piece of hardware — GPIB frequency counters, a USB camera wrapped through its DLL, a spectrum analyzer with live FFT, and micro-stage automation. Networking the devices made all instruments accessible to every lab computer and unified how the lab saves data. I also built the analysis GUI that reads the lab's HDF5 files for imaging, confocal, ODMR, Rabi, Ramsey, and Hahn-echo runs.
             </p>
             <div class="tags"><span>FastAPI</span><span>Python</span><span>GPIB / USB / LAN</span><span>HDF5</span><span>instrument GUIs</span></div>
+            <p><a class="read" href="https://github.com/duttlab-sys/pittqlabsys-single-nv" target="_blank" rel="noopener">Lab software (GitHub)</a></p>
             <div class="shot-grid">
               <figure class="shot">
                 <img src="images/gallery/g02.jpg" alt="The spectrum-analyzer control GUI." loading="lazy">
@@ -849,9 +867,10 @@
           <div>
             <h3>Diamond Annealing Chamber &amp; CFD</h3>
             <p class="desc">
-              Our annealing chamber that designed in SOLIDWORKS and validated with computational fluid dynamics and thermal simulations — including the water-cooling flow around a chamber wall held at 1200&nbsp;°C. I worked directly with the machinists to turn the model into a safely working piece of hardware.
+              Our annealing chamber, designed in SOLIDWORKS and validated with computational fluid dynamics and thermal simulations — including the water-cooling flow around a chamber wall held at 1200&nbsp;°C. I worked directly with the machinists to turn the model into a safely working piece of hardware.
             </p>
             <div class="tags"><span>SOLIDWORKS</span><span>CFD</span><span>thermal simulation</span><span>design for machining</span></div>
+            <p><a class="read" href="documents/Annealing-Chamber-Flow-Simulations.pdf" target="_blank" rel="noopener">Simulation report (PDF)</a></p>
             <div class="shot-grid">
               <figure class="shot">
                 <img src="images/annealing-chamber-photo.jpg" alt="The machined annealing chamber." loading="lazy">
@@ -882,13 +901,59 @@
           <div>
             <h3>Levitating-Diamond Setup Upgrades</h3>
             <p class="desc">
-              I did two upgrades to a levitated-diamond experiment: a vacuum re-entrant flange, designed and statically simulated in SOLIDWORKS, that lets an ultra-high-vacuum window sit close enough for a higher-NA objective — improving imaging of levitated particles by about 43% — and an Arduino-based PID controller for thermal stabilization of the feedback-cooling laser.
+              I made two upgrades to a levitated-diamond experiment: a vacuum re-entrant flange, designed and statically simulated in SOLIDWORKS, that lets an ultra-high-vacuum window sit close enough for a higher-NA objective — improving imaging of levitated particles by about 43% — and an Arduino-based PID controller for thermal stabilization of the feedback-cooling laser.
             </p>
             <div class="tags"><span>UHV design</span><span>SOLIDWORKS static</span><span>Arduino PID</span><span>high-NA imaging</span></div>
             <figure class="shot">
               <img src="images/levitating-setup.jpg" alt="The levitated-diamond UHV setup — a re-entrant flange and a high-NA objective." loading="lazy">
               <figcaption>The levitated-diamond UHV setup — a re-entrant flange and a high-NA objective.</figcaption>
             </figure>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="rail"><div class="domain">Theory</div><div class="year">2026 – present</div></div>
+          <div>
+            <h3>Group Theory of Defect Centers in Diamond and SiC</h3>
+            <p class="desc">
+              Quantum Directed Research with Dr. Robert P. Devaty, applying group theory to the symmetries of defects in SiC and of the NV<sup>0</sup> and NV<sup>&minus;</sup> centers in diamond. My write-up on NV<sup>0</sup> builds the gap orbitals from the C<sub>3v</sub> point group, constructs the many-electron terms (the <sup>2</sup>E ground state, the <sup>2</sup>A<sub>2</sub> optical excited state at 575&nbsp;nm, and the <sup>4</sup>A<sub>2</sub> metastable quartet), passes to the C<sub>3v</sub> double group to include spin&ndash;orbit coupling, and follows the Jahn&ndash;Teller-active ground state as the symmetry drops to C<sub>s</sub>.
+            </p>
+            <div class="tags"><span>C<sub>3v</sub> point group</span><span>double groups</span><span>spin&ndash;orbit coupling</span><span>Jahn&ndash;Teller effect</span><span>NV<sup>0</sup> / NV<sup>&minus;</sup></span><span>SiC defects</span></div>
+            <p><a class="read" href="documents/NV0-Group-Theory.pdf" target="_blank" rel="noopener">Write-up (PDF)</a></p>
+            <figure class="shot">
+              <img src="images/nv0-summary-table.png" alt="A table comparing NV-minus and NV-zero: active electrons, gap configuration, ground, excited and metastable terms, spin in C3v, ground-state structure, and Jahn-Teller activity." loading="lazy">
+              <figcaption>NV<sup>&minus;</sup> versus NV<sup>0</sup> side by side: electron count, terms, and ground-state structure.</figcaption>
+            </figure>
+            <figure class="shot shot-sm">
+              <img src="images/nv0-double-group-table.png" alt="The character table of the C3v double group, with the single-valued irreps A1, A2, E and the spinor irreps E-bar one-half and the two E-bar three-halves." loading="lazy">
+              <figcaption>Character table of the C<sub>3v</sub> double group, including the three spinor irreps that spin&ndash;orbit coupling requires.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="rail"><div class="domain">RF &amp; PCB</div><div class="year">2026</div></div>
+          <div>
+            <h3>Battery-Free NFC Sensor Patch</h3>
+            <p class="desc">
+              An energy-harvesting 13.56&nbsp;MHz NFC patch that measures humidity and temperature: the reader&rsquo;s field powers a TI RF430FRL152H transponder, which reads an HDC2080 humidity sensor over I<sup>2</sup>C and a thermistor through its ADC. I designed the loop antenna, created the symbols and footprints for the RF430FRL152H and HDC2080, and laid out a four-layer, 30&nbsp;mm &times; 55&nbsp;mm board in Altium Designer with components on both sides, power and ground planes, polygon pours and a Faraday cage, at 7&nbsp;mil minimum traces and 10&nbsp;mil minimum holes. Built for ECE 1266 (Applications of Fields and Waves).
+            </p>
+            <div class="tags"><span>Altium Designer</span><span>4-layer PCB</span><span>13.56&nbsp;MHz NFC</span><span>loop antenna</span><span>energy harvesting</span><span>custom footprints</span></div>
+            <p><a class="read" href="documents/NFC-Sensor-Patch-Design-Files.pdf" target="_blank" rel="noopener">Design files (PDF)</a></p>
+            <figure class="shot">
+              <img src="images/nfc-schematic.png" alt="The NFC patch schematic: the RF430FRL152H transponder, the HDC2080 humidity sensor, the thermistor network, and the loop antenna with its tuning capacitors." loading="lazy">
+              <figcaption>The schematic: the RF430FRL152H transponder, the HDC2080 humidity sensor on I<sup>2</sup>C, the thermistor network on the ADC, and the loop antenna with its tuning capacitors.</figcaption>
+            </figure>
+            <div class="shot-row">
+              <figure class="shot">
+                <img src="images/nfc-pcb-top.png" alt="Top copper of the patch: the loop antenna around the board edge and the copper pour over the electronics." loading="lazy">
+                <figcaption>Top copper: the loop antenna around the board edge and the copper pour over the electronics.</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="images/nfc-assembly.png" alt="Assembly view of the 30 by 55 millimeter board seen from the top, with the bottom-side parts and traces in blue." loading="lazy">
+                <figcaption>Assembly view from the top, with the bottom-side parts and traces (blue) inside the antenna loop.</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
@@ -900,6 +965,7 @@
               A tunable hybrid acousto-optic modulator driver that controls a laser through both a TTL switch (on/off) and a voltage-variable attenuator (amplitude), with pulse shaping from an arbitrary waveform generator. I salvaged the bulk components from a dead fixed-frequency driver, added variable VCO control so it works across crystals, rebuilt power distribution around step-up converters and a computer power supply, laid it out on a PCB, and verified it on a real beam with a photodiode. Built for ECE 1895 in a six-week design cycle.
             </p>
             <div class="tags"><span>Altium PCB</span><span>VCO / VVA</span><span>RF electronics</span><span>AWG control</span><span>photodiode test</span></div>
+            <p><a class="read" href="documents/AOM-Driver-Circuit-Report.pdf" target="_blank" rel="noopener">Project report (PDF)</a></p>
             <div class="shot-grid">
               <figure class="shot">
                 <img src="images/aom-pcb.png" alt="The AOM-driver PCB I designed — power regulation, VCO, TTL switch, and VVA control on one board." loading="lazy">
@@ -979,6 +1045,7 @@
               A single-photon interference study involving recording single- and double-slit diffraction patterns photon-by-photon with a photomultiplier tube, then fitting them quantitatively — a hands-on look at where classical optics meets quantum behavior (PHYS1361).
             </p>
             <div class="tags"><span>single &amp; double slit</span><span>photon counting</span><span>PMT</span></div>
+            <p><a class="read" href="documents/Single-Photon-Interference.pdf" target="_blank" rel="noopener">Lab report (PDF)</a></p>
             <div class="shot-grid">
               <figure class="shot">
                 <img src="images/gallery/g09.jpg" alt="The Photomultiplier Tube." loading="lazy">
@@ -1068,29 +1135,32 @@
               CW ODMR, confocal microscopy, wide-field imaging, and the FastAPI control layer that lets the whole bench talk
               to itself. Along the way I've tuned dye lasers, laid out PCBs, run CFD and thermal
               simulations in SOLIDWORKS, and written a good deal of the software the lab runs on. I'm
-              currently getting data for a first-author manuscript on an adiabatic NV DEER experiment.
+              currently finishing my first-author paper and honors thesis on space-curve gates under engineered
+              noise, and building toward an adiabatic NV DEER experiment for a second paper.
             </p>
             <p>
               Outside the lab, I spent a summer studying engineering at Charles University in Prague and ran 
               quantum-computing outreach events for middle schoolers.
               I like teaching almost as much as building — writing the SOPs and training guides that get
-              new researchers up to speed is some of the work I'm proudest of.
+              new researchers up to speed is some of the work I'm proudest of. I've also trained two PhD
+              students in the lab: the first on the single-NV setup over several months, and now a second
+              as he builds his own ODMR experiment.
             </p>
           </div>
           <aside class="facts">
             <dl>
               <dt>Education</dt>
-              <dd>BS Engineering Physics, University of Pittsburgh. Expected April 2027 · GPA 3.912/4.000</dd>
+              <dd>BS Engineering Physics, University of Pittsburgh. Expected April 2027 · GPA 3.915/4.000</dd>
               <dt>Minors</dt>
               <dd>Physics · Electrical Engineering</dd>
               <dt>Certificates</dt>
               <dd>Photonics · Quantum Computing &amp; Quantum Information</dd>
               <dt>Currently</dt>
-              <dd>Adiabatic NV DEER experiments in the Dutt Lab</dd>
+              <dd>Space-curve gates under engineered noise (paper, January 2027) · adiabatic NV DEER</dd>
               <dt>Applying to</dt>
               <dd>Physics PhD programs · Fall 2027</dd>
               <dt>Languages</dt>
-              <dd>Arabic (native) · English (fluent) · French (fluent)</dd>
+              <dd>Arabic&nbsp;(professional,&nbsp;fluent) · English&nbsp;(professional,&nbsp;fluent) · French&nbsp;(professional,&nbsp;fluent)</dd>
               <dt>Based in</dt>
               <dd>Pittsburgh, Pennsylvania</dd>
             </dl>
@@ -1139,6 +1209,14 @@
             </div>
           </div>
           <div class="kit-group">
+            <h3>Quantum control &amp; analysis</h3>
+            <div class="chips">
+              <span>CPMG</span><span>XY8</span><span>Spin locking (T<sub>1&rho;</sub>)</span><span>Randomized benchmarking</span>
+              <span>Filter functions</span><span>NV&ndash;<sup>15</sup>N propagators</span><span>OU noise synthesis</span>
+              <span>&chi;<sup>2</sup> with correlated errors</span><span>IQ calibration</span><span>MultiHarp photon counting</span>
+            </div>
+          </div>
+          <div class="kit-group">
             <h3>Programming</h3>
             <div class="chips">
               <span>Python</span><span>C++</span><span>MATLAB</span><span>ADbasic</span><span>Git</span>
@@ -1149,7 +1227,7 @@
     </section>
 
     <!-- ============================================================== -->
-    <!-- ===== RECOGNITION (manuscript + honors) ===== -->
+    <!-- ===== RECOGNITION (manuscripts, presentations + honors) ===== -->
     <!-- ============================================================== -->
     <section id="recognition" class="sec">
       <div class="wrap">
@@ -1160,9 +1238,24 @@
         <div class="manu">
           <span class="mark">Manuscript · in preparation</span>
           <div>
-            <h3>First-author paper on an adiabatic NV DEER experiment</h3>
-            <p>In preparation, expected Fall 2026 — my first lead-author contribution, on double
-               electron–electron resonance with NV centers.</p>
+            <h3>Space curve gates on a nitrogen-vacancy spin qubit: a parameter-free test of their robustness under detuning noise</h3>
+            <p>J. Trabelsi et al., first author, January 2027; also my BPhil honors thesis.</p>
+          </div>
+        </div>
+        <div class="manu">
+          <span class="mark">Manuscript · in preparation</span>
+          <div>
+            <h3>Broadband double electron&ndash;electron resonance with a single spin in diamond</h3>
+            <p>J. Trabelsi et al., first author, Spring 2027.</p>
+          </div>
+        </div>
+        <div class="manu">
+          <span class="mark">Presentations</span>
+          <div>
+            <p><strong>APS Global Physics Summit 2027</strong>, Atlanta, GA, April 2027: contributed talk (abstract accepted).</p>
+            <p>&ldquo;Toward Adiabatic Double Electron-Electron Resonance Sensing with a Single NV Center in Diamond&rdquo;: Physics and Astronomy
+               Undergraduate Poster Session, University of Pittsburgh, November 2026; Undergraduate Research and Creative Expression Fair,
+               University of Pittsburgh, October 2026.</p>
           </div>
         </div>
 
@@ -1171,7 +1264,7 @@
           <li><span class="h-name">Sigma Pi Sigma Physics Honor Society</span><span class="h-date">Spring 2026 – present</span></li>
           <li><span class="h-name">Swanson School of Engineering Honor Student</span><span class="h-date">Aug 2024 – present</span></li>
           <li><span class="h-name">Dean's List</span><span class="h-date">Aug 2023 – present</span></li>
-          <li><span class="h-name">TRIO National Scholarship Award</span><span class="h-date">Oct 2024</span></li>
+          <li><span class="h-name">2024 National TRIO Scholarship</span><span class="h-date">Oct 2024</span></li>
         </ul>
       </div>
     </section>
@@ -1192,6 +1285,8 @@
           <a href="tel:+17028077207">(702) 807-7207</a>
           <span>Pittsburgh, PA</span>
           <a href="documents/Jannet-Trabelsi-CV.pdf" target="_blank" rel="noopener">Full CV (PDF)</a>
+          <a href="https://www.linkedin.com/in/jannet-trabelsi-42773a235" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/duttlab-sys/pittqlabsys-single-nv" target="_blank" rel="noopener">Lab software (GitHub)</a>
         </div>
       </div>
     </section>
@@ -1208,7 +1303,7 @@
   <footer>
     <div class="wrap foot-row">
       <span class="colophon">&copy; 2026 Jannet Trabelsi · Pittsburgh, Pennsylvania</span>
-      <span>Updated September 2026</span>
+      <span>Updated December 2026</span>
     </div>
   </footer>
 
